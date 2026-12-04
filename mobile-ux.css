@@ -1,0 +1,62 @@
+/* Mama Got Junk — mobile sticky CTA + chat placement (Spec 5).
+   Phones/tablets only (max-width: 768px). Desktop layout is untouched.
+   The bar markup is added by /mobile-ux.js; without JS nothing changes. */
+
+.mgj-mobile-bar{display:none}
+
+/* Keyboard/focus scrolling keeps the focused control above the floating chat
+   launcher and pill (desktop) or above the quick-action bar (phones). */
+html{scroll-padding-bottom:120px}
+
+@media (max-width:768px){
+  html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+  /* Sticky quote / chat / call bar */
+  .mgj-mobile-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:2147482000;
+    display:flex;gap:8px;align-items:center;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,249,252,.97);
+    border-top:1px solid #ecd9e3;
+    box-shadow:0 -8px 24px rgba(74,21,53,.12);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    transform:translateY(0);transition:transform .2s ease,visibility .2s;
+    font-family:'DM Sans',system-ui,sans-serif;
+  }
+  .mgj-mobile-bar a,.mgj-mobile-bar button{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:48px;margin:0;border:0;border-radius:999px;text-decoration:none;cursor:pointer;
+    font:800 16px/1.1 'DM Sans',system-ui,sans-serif;white-space:nowrap;
+  }
+  .mgj-mobile-bar .mgj-bar-quote{
+    flex:1 1 auto;min-width:0;background:#ed2f8e;color:#fff;
+    box-shadow:0 4px 0 #9d1557;padding:0 14px;
+  }
+  .mgj-mobile-bar .mgj-bar-chat,.mgj-mobile-bar .mgj-bar-call{flex:0 0 auto;padding:0 14px}
+  .mgj-mobile-bar .mgj-bar-chat{background:#fff;color:#171217;box-shadow:inset 0 0 0 2px #171217}
+  .mgj-mobile-bar .mgj-bar-call{background:#171217;color:#fff}
+  .mgj-mobile-bar .mgj-bar-chat[hidden]{display:none}
+  .mgj-mobile-bar a:focus-visible,.mgj-mobile-bar button:focus-visible{outline:3px solid #ed2f8e;outline-offset:2px}
+  .mgj-mobile-bar svg{width:18px;height:18px;flex:none}
+
+  /* Hidden while a form field has focus (keyboard up) or the chat window is open */
+  body.mgj-bar-hidden .mgj-mobile-bar{transform:translateY(110%);visibility:hidden}
+
+  /* Reserve room so the last content and the footer are never under the bar */
+  body.mgj-bar-ready{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+
+  /* The floating "Chat with Mama · Available 24/7" pill covered page content on
+     phones; chat now opens from the bar. Desktop keeps the pill. */
+  .chat-availability{display:none!important}
+}
+
+@media (max-width:374px){
+  .mgj-mobile-bar{gap:6px;padding-left:8px;padding-right:8px}
+  .mgj-mobile-bar a,.mgj-mobile-bar button{font-size:15px}
+  .mgj-mobile-bar .mgj-bar-quote{padding:0 10px}
+  .mgj-mobile-bar .mgj-bar-chat,.mgj-mobile-bar .mgj-bar-call{padding:0 11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mgj-mobile-bar{transition:none}
+}
