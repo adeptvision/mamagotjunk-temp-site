@@ -35,7 +35,7 @@ def load(path):
     return meta
 
 posts = sorted((load(os.path.join(SRC, f)) for f in os.listdir(SRC) if f.endswith('.md')), key=lambda p: p['date'])
-published = posts[:N]
+published = [p for p in posts if p["date"] <= date.today()][:N]
 
 def inline(t):
     t = esc(t)
@@ -130,7 +130,7 @@ body_open = body_open.replace('<a href="/blog/">Blog</a>', '<a href="/blog/" ari
 foot = tpl[tpl.index('</main>') + len('</main>'):]
 
 def page(title, desc, canonical, og_type, og_image, jsonld, main, extra_head=''):
-    head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + pre_title +
+    head = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' + pre_title +
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{canonical}">'
             '<meta name="robots" content="index,follow,max-image-preview:large">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
@@ -171,7 +171,7 @@ for p in published:
     main = (f'<article class="post"><header class="page-hero post-header"><div class="wrap">'
             f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a></nav>'
             f'<h1>{esc(p["h1"])}</h1>'
-            f'<p class="byline"><time datetime="{p["date"].isoformat()}">{nice(p["date"])}</time> · {mins} min read · By the Mama Got Junk crew</p>'
+            f'<p class="byline"><time datetime="{p["date"].isoformat()}">{nice(p["date"])}</time> · {mins} min read · By Mama Got Junk</p>'
             f'</div></header>'
             f'<div class="wrap post-wrap"><figure class="post-hero"><img src="/{p["hero"]}" width="{w}" height="{h}" alt="{esc(p["hero_alt"])}" fetchpriority="high" decoding="async"></figure>'
             f'<div class="post-body">{body_html}'
