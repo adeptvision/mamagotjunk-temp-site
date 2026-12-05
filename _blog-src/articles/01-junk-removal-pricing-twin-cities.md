@@ -1,5 +1,5 @@
 slug: junk-removal-pricing-twin-cities
-date: 2026-12-08
+date: 2026-12-04
 title_tag: Junk Removal Pricing in the Twin Cities: What Affects Cost
 description: How load size, access and special items affect junk removal pricing in Minneapolis–St. Paul, plus the photos to send for a faster, more accurate quote.
 h1: What Affects Junk Removal Pricing in the Twin Cities?
@@ -9,20 +9,20 @@ hero_alt: Garage floor covered with bagged trash, boxes, cardboard and mixed deb
 end_text: Send your photos, pick a load size and tell us when you need help. Mama will confirm the price before anything leaves your home.
 end_link: See our [pricing page](/pricing.html) for the full breakdown.
 ---
-The short answer: most of your price comes from **how much truck space your junk takes up**. After that, **how easy it is to reach** and **any special items** that are billed separately make the difference. Send clear photos and Mama can confirm your quote faster. Your final price is always confirmed on arrival, before any work starts.
+The short answer: most of your price comes from **how much truck space your junk takes up**. After that, **how easy it is to reach** and **any special items** that are billed separately make the difference. Send clear photos and Mama can confirm your quote faster. The team confirms your final quote after reviewing the actual volume, items, access, property conditions and scope, before work begins. If the job differs from what you submitted, the team discusses an adjusted quote with you before starting.
 
 ## 1. Load size: how much of the truck you fill
 
 Mama Got Junk prices most jobs by how much truck space they take up. These are the estimated load prices shown in our quote form:
 
-| Estimated load | Estimate | Typically fits |
-| 1/4 truck | $350 | A few bulky pieces or a small room clear-out |
-| 1/2 truck | $550 | A larger cleanout, several items or mixed household junk |
-| 3/4 truck | $625 | Most of a truck for bigger cleanouts and project debris |
-| Full truck | $750 | Maximum single-truck value for major cleanouts |
+| Estimated load | Estimate |
+| 1/4 truck | $350 |
+| 1/2 truck | $550 |
+| 3/4 truck | $625 |
+| Full truck | $750 |
 
 :::note
-**These are estimates, not final prices.** Load size measures space in the truck, not weight. Your final price, including any itemized items, is confirmed on arrival, before work begins.
+**These are estimates, not final prices.** Load size measures space in the truck, not weight. The team confirms final pricing, including itemized charges, after reviewing the actual job and before work begins.
 :::
 
 Just one or two items? Choose "Single item / custom quote" in the quote form. Not sure which size you need? Pick your best guess, or choose "Multiple loads / unsure". Your photos do the rest. See the full breakdown on our [pricing page](/pricing.html).
@@ -53,7 +53,7 @@ Some items are priced on their own, on top of standard load pricing:
 - Appliances
 - TVs
 
-Hazardous or infested items, including anything with bed bugs, need review first. If accepted, they're billed separately. Final itemized charges are confirmed on arrival, before work begins.
+Describe any potentially hazardous or infested items in your request so the team can review them and explain next steps. A property-condition disclosure does not automatically disqualify a job and does not establish material acceptance or remediation.
 
 :::tip
 **Mama's tip:** list these items in your request, even if they're buried in the pile. No surprises on either side.
@@ -61,7 +61,7 @@ Hazardous or infested items, including anything with bed bugs, need review first
 
 ## 4. Demolition and disposal
 
-Light demolition labor and disposal surcharges are quoted separately from hauling. If your project includes an approved, non-structural tear-out, like an old deck, mention it up front so the quote covers both jobs. Learn more on our [services page](/services.html).
+Light demolition labor and disposal surcharges may be quoted separately from hauling. If your project includes a non-structural tear-out, describe it in your request so the team can confirm the approved scope and quote. Learn more on our [services page](/services.html).
 
 ## What photos to send for a better quote
 
