@@ -28,7 +28,7 @@ if (header) {
   header.addEventListener('focusout', event => {
     if (!event.relatedTarget) return;
     if (isOpen() && !header.contains(event.relatedTarget)) setOpen(false);
-    else if (services.open && !services.contains(event.relatedTarget)) services.open = false;
+    else if (!mobile.matches && services.open && !services.contains(event.relatedTarget)) services.open = false;
   });
   document.addEventListener('click', event => {
     if (isOpen() && !header.contains(event.target)) {

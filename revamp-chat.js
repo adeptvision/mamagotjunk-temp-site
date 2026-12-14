@@ -16,6 +16,13 @@ if (!location.pathname.includes('staff')) {
   const isOpen = host => !!host?.shadowRoot?.querySelector('.lc_text-widget--active');
   let observedHost;
   let observer;
+  let pendingOpen;
+  const cancelPendingOpen = () => {
+    if (pendingOpen) clearTimeout(pendingOpen.timer);
+    pendingOpen = undefined;
+  };
+  mobile.addEventListener('change', cancelPendingOpen);
+  menu?.addEventListener('click', cancelPendingOpen);
   const connect = () => {
     const host = document.querySelector('chat-widget');
     if (!launcher(host)) return null;
@@ -24,6 +31,7 @@ if (!location.pathname.includes('staff')) {
     const sync = () => {
       const open = isOpen(host);
       const wasOpen = host.hasAttribute('data-mgj-chat-open');
+      if (open) cancelPendingOpen();
       host.toggleAttribute('data-mgj-chat-open', open);
       if (wasOpen && !open && mobile.matches &&
           [document.body, host].includes(document.activeElement)) menu?.focus();
@@ -51,15 +59,21 @@ if (!location.pathname.includes('staff')) {
       if (menu.getAttribute('aria-expanded') === 'true') menu.click();
       menu.focus();
       if (!isOpen(host)) {
-        host.setAttribute('data-mgj-chat-open', '');
-        button.click();
-        // If the provider fails to open, use the same contact fallback.
-        setTimeout(() => {
-          if (!isOpen(host) && host.hasAttribute('data-mgj-chat-open')) {
-            host.removeAttribute('data-mgj-chat-open');
-            location.assign(link.href);
-          }
+        cancelPendingOpen();
+        const request = {};
+        pendingOpen = request;
+        request.timer = setTimeout(() => {
+          if (pendingOpen !== request) return;
+          cancelPendingOpen();
+          if (mobile.matches && !isOpen(host)) location.assign(link.href);
         }, 1200);
+        // The launcher can be clicked programmatically while the host stays hidden.
+        // Only show it when the provider actually opens its panel.
+        button.click();
+        if (isOpen(host)) {
+          cancelPendingOpen();
+          host.setAttribute('data-mgj-chat-open', '');
+        }
       }
     });
   }
