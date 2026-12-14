@@ -124,7 +124,7 @@
     border-radius: 0 0 12px 12px;
     box-shadow: 0 12px 24px rgb(23 18 23 / 14%);
   }
-  .mgj-menu-toggle[aria-expanded="false"] + .mgj-primary { display: none; }
+  .mgj-header[data-enhanced] .mgj-menu-toggle[aria-expanded="false"] + .mgj-primary { display: none; }
   .mgj-header:has(.mgj-menu-toggle[aria-expanded="true"]) { z-index: 2147483647; }
 }
 
