@@ -32,6 +32,7 @@ def load(path):
         k, v = line.split(':', 1); meta[k.strip()] = v.strip()
     meta['body'] = body
     meta['date'] = date.fromisoformat(meta['date'])
+    meta['modified'] = date.fromisoformat(meta['modified']) if 'modified' in meta else meta['date']
     return meta
 
 posts = sorted((load(os.path.join(SRC, f)) for f in os.listdir(SRC) if f.endswith('.md')), key=lambda p: p['date'])
@@ -179,7 +180,7 @@ for p in published:
             f'<a class="button" href="/quote.html">Start Your Free Quote</a></section>'
             f'</div></div></article>{rel_html}')
     posting = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['h1'], "description": p['description'],
-               "image": [f'{SITE}/{p["hero"]}'], "datePublished": p['date'].isoformat(), "dateModified": p['date'].isoformat(),
+               "image": [f'{SITE}/{p["hero"]}'], "datePublished": p['date'].isoformat(), "dateModified": p['modified'].isoformat(),
                "author": ORG, "publisher": ORG, "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "url": url,
                "inLanguage": "en-US", "wordCount": words(p['body'])}
     doc = page(p['title_tag'], p['description'], url, 'article', f'{SITE}/{p["hero"]}',
@@ -193,7 +194,7 @@ idx_main = ('<header class="page-hero"><div class="wrap"><span class="eyebrow">M
             '<p class="lead">Straight answers to the questions Twin Cities customers ask us most: pricing, prep, cleanouts and cleanup. New posts every week.</p>'
             '<p class="hero-cta"><a class="button" href="/quote.html">Start Your Free Quote</a></p></div></header>'
             '<section class="blog-list" aria-label="Articles"><div class="wrap"><div class="post-grid">' + ''.join(card(q) for q in newest) + '</div></div></section>'
-            '<section class="cta"><div class="wrap"><div><h2>READY TO RECLAIM YOUR SPACE?</h2><p>Upload a few photos, choose your load size and tell us when you need help.</p></div>'
+            '<section class="cta"><div class="wrap"><div><h2>READY TO RECLAIM YOUR SPACE?</h2><p>Upload a few photos, describe what needs removal and tell us when you need help.</p></div>'
             '<a class="button-dark" href="/quote.html">Start Your Free Quote</a></div></section>')
 blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "The Mama Got Junk Blog", "url": SITE + "/blog/", "publisher": ORG,
            "blogPost": [{"@type": "BlogPosting", "headline": q['h1'], "url": f'{SITE}/blog/{q["slug"]}/', "datePublished": q['date'].isoformat()} for q in newest]}
@@ -203,12 +204,13 @@ open(os.path.join(blog_dir, 'index.html'), 'w', encoding='utf-8').write(
          SITE + '/blog/', 'website', f'{SITE}/{newest[0]["hero"]}', [blog_ld, crumbs([("Home", SITE + "/"), ("Blog", SITE + "/blog/")])], idx_main))
 
 # ---------------------------------------------------------------- sitemap + robots
-static = ['/', '/services', '/pricing', '/service-areas', '/gallery', '/testimonials', '/faq', '/quote', '/careers', '/privacy', '/terms']
+static = ['/', '/services', '/pricing', '/service-areas', '/gallery', '/testimonials', '/faq', '/quote', '/careers', '/privacy', '/terms', '/cleaning.html']
 urls = [f'  <url><loc>{SITE}{u}</loc></url>' for u in static]
 urls.append(f'  <url><loc>{SITE}/blog/</loc><lastmod>{newest[0]["date"].isoformat()}</lastmod></url>')
-urls += [f'  <url><loc>{SITE}/blog/{q["slug"]}/</loc><lastmod>{q["date"].isoformat()}</lastmod></url>' for q in published]
+urls += [f'  <url><loc>{SITE}/blog/{q["slug"]}/</loc><lastmod>{q["modified"].isoformat()}</lastmod></url>' for q in published]
 open(os.path.join(REPO, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')
 open(os.path.join(REPO, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 
 print('published:', [q['slug'] for q in published])
 print('nav/footer updated:', changed)
+
